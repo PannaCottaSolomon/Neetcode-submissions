@@ -1,0 +1,22 @@
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        if len(nums) == 1:
+            return nums[0] == target
+        
+        start = 0
+        end = len(nums) - 1
+
+        while start < end: 
+            mid = (start + end) // 2
+
+            numMid = nums[mid]
+            # print(mid)
+            # print(numMid)
+            if numMid < target:
+                start = mid + 1
+            elif numMid > target:
+                end = mid
+            else:
+                return mid
+
+        return -1
